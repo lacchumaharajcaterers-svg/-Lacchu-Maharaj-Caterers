@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lacchu Maharaj Caterers - Indore</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #FCFBF7;
+            --primary: #8C6239;
+            --accent: #D4AF37;
+            --text-dark: #2C2C2C;
+            --text-light: #616161;
+            --vibrant-quote: #FFF9E6;
+            --border-quote: #E5A93C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        /* Top Contact Bar */
+        .top-bar {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .top-bar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+        .top-bar i {
+            margin-right: 6px;
+            color: var(--accent);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-area img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* Section Global Rules */
+        section {
+            padding: 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 45px;
+            color: var(--primary);
+            position: relative;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 3px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Home/About Us Section */
+        #home {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-content h1 {
+            font-size: 2.6rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            line-height: 1.7;
+            color: var(--text-light);
+            margin-bottom: 18px;
+            font-size: 1rem;
+        }
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #fff;
+            border: 1px solid var(--accent);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Founder Section Layout */
+        .founder-card {
+            flex: 0 0 360px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            border: 1px solid #f0edf7;
+        }
+        .founder-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .founder-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .founder-card .role {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .founder-quote {
+            background-color: var(--vibrant-quote);
+            border-left: 4px solid var(--border-quote);
+            padding: 12px 15px;
+            border-radius: 4px;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #7A5300;
+            font-weight: 500;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        /* Cuisine Auto-Moving Ticker */
+        .ticker-container {
+            width: 100%;
+            overflow: hidden;
+            background: #fff;
+            padding: 35px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .ticker-wrap {
+            display: flex;
+            width: 100%;
+        }
+        .ticker-move {
+            display: flex;
+            gap: 50px;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .cuisine-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 160px;
+            flex-shrink: 0;
+            position: relative;
+            padding-top: 15px;
+        }
+        .cuisine-item img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cuisine-item span {
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-dark);
+            display: block;
+            white-space: nowrap;
+        }
+
+        /* Catering Section */
+        #catering {
+            background: #fff;
+            padding: 65px 5%;
+            border-radius: 20px;
+            margin: 40px auto;
+        }
+        .catering-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .catering-header h2 {
+            font-size: 2.4rem;
+            color: var(--primary);
+        }
+        .catering-header p {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 6px;
+        }
+        .catering-layout {
+            display: flex;
+            gap: 45px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .catering-media {
+            flex: 1.2;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .featured-img-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .video-grid iframe {
+            width: 100%;
+            height: 340px;
+            border: none;
+            border-radius: 10px;
+        }
+        .catering-features {
+            flex: 1;
+            min-width: 320px;
+        }
+        .feature-text-box {
+            background: var(--bg-color);
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 22px;
+        }
+
+        /* Menu Display Button Center styling */
+        .menu-btn-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .open-menu-btn {
+            background: linear-gradient(135deg, var(--primary), #a67c52);
+            color: white;
+            border: 2px solid var(--accent);
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(140, 98, 57, 0.3);
+            transition: all 0.3s ease;
+        }
+        .open-menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(140, 98, 57, 0.5);
+            background: linear-gradient(135deg, #a67c52, var(--primary));
+        }
+
+        /* Premium Modal (Full Menu Window) CSS */
+        .menu-modal {
+            display: none; 
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: var(--bg-color);
+            margin: 4% auto;
+            padding: 30px;
+            border: 3px solid var(--accent);
+            width: 85%;
+            max-width: 900px;
+            height: 80vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        .menu-header-main {
+            text-align: center;
+            border-bottom: 2px dashed var(--accent);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .menu-header-main h2 { color: var(--primary); font-size: 2.2rem; margin-bottom: 5px; }
+        .menu-header-main p { font-style: italic; color: var(--text-light); font-weight: 500; }
+        .menu-grid-system {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 700px) { .menu-grid-system { grid-template-columns: 1fr; } }
+        .menu-category-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ebdcb9;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .menu-category-box h3 {
+            color: var(--primary);
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+        .menu-category-box ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+        .menu-category-box ul li {
+            padding: 5px 0;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            border-bottom: 1px dashed #f1f1f1;
+        }
+        .sub-cat-title {
+            font-weight: bold;
+            color: #a37547;
+            margin: 10px 0 5px 0;
+            font-size: 1rem;
+        }
+
+        /* Gallery Grid Setup */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            height: 200px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Feedback Form Section */
+        #feedback {
+            background: #fff;
+            border-radius: 20px;
+            padding: 45px;
+            max-width: 650px;
+            margin: 50px auto;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-color);
+        }
+        .rating-select {
+            color: #FFC107;
+            font-weight: bold;
+        }
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        #contact-section {
+            background: #fff;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #f09433, #bc1888);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 950px) {
+            #home { flex-direction: column; }
+            .founder-card { width: 100%; max-width: 450px; }
+            .catering-layout { flex-direction: column; }
+            .video-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Contact Bar -->
+    <div class="top-bar">
+        <div>
+            <a href="tel:9926934000"><i class="fa-solid fa-phone"></i> +91 9926934000</a>
+            <a href="mailto:lacchumaharajcaterers@gmail.com"><i class="fa-solid fa-envelope"></i> lacchumaharajcaterers@gmail.com</a>
+        </div>
+        <div>
+            <span><i class="fa-solid fa-location-dot"></i> Indore, Madhya Pradesh</span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo-area">
+            <img src="logo.jpeg" alt="Lacchu Maharaj Caterers Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#catering">Catering</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#contact-section">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home & About Section Content -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Welcome to Lacchu Maharaj Caterers</h1>
+            <p>We are a trusted catering service based in Indore, Madhya Pradesh, proudly serving our customers since 1991. With over 35 years of experience, we have built our reputation by delivering delicious food, exceptional service, and memorable dining experiences for every occasion.</p>
+            <p>From intimate family gatherings to grand weddings, corporate events, receptions, birthdays, and festive celebrations, our experienced team is committed to making every event special.</p>
+            
+            <div class="badges">
+                <span class="badge">35+ Years of Experience</span>
+                <span class="badge">Trusted Since 1991</span>
+                <span class="badge">Based in Indore</span>
+            </div>
+        </div>
+
+        <!-- Founder Profile Area -->
+        <div class="founder-card">
+            <img src="ChatGPT Image Jun 30, 2026, 10_38_48 PM.png" alt="Laxman Lal Prajapat" class="founder-img">
+            <h3>Laxman Lal Prajapat</h3>
+            <div class="role">Founder of Lacchu Maharaj Caterers<br><small>(Better known as Lacchu Maharaj)</small></div>
+            <div class="founder-quote">
+                "He always taught us that customer satisfaction is the greatest reward."
+            </div>
+        </div>
+    </section>
+
+    <!-- Auto-Moving Cuisine Ticker Section -->
+    <div class="section-title" id="menu">Our Vegetarian Cuisines</div>
+    <div class="ticker-container">
+        <div class="ticker-wrap">
+            <div class="ticker-move">
+                <!-- 1st Set -->
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=80" alt="Rajasthani">
+                    <span>Rajasthani</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&auto=format&fit=crop&q=80" alt="Gujarati">
+                    <span>Gujarati</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&auto=format&fit=crop&q=80" alt="North Indian">
+                    <span>North Indian</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&auto=format&fit=crop&q=80" alt="South Indian">
+                    <span>South Indian</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <!-- आपकी सिलेक्टेड पंजाबी फ़ूड इमेज (OIP.webp) यहाँ सेट कर दी है -->
+                    <img src="OIP.webp" alt="Punjabi">
+                    <span>Punjabi</span>
+                </div>
+
+                <!-- 2nd Set (Infinite Loop) -->
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=80" alt="Rajasthani">
+                    <span>Rajasthani</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&auto=format&fit=crop&q=80" alt="Gujarati">
+                    <span>Gujarati</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&auto=format&fit=crop&q=80" alt="North Indian">
+                    <span>North Indian</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&auto=format&fit=crop&q=80" alt="South Indian">
+                    <span>South Indian</span>
+                </div>
+
+                <div class="cuisine-item">
+                    <!-- लूप वाले सेट में भी आपकी इमेज (OIP.webp) सेट है ताकि स्क्रॉलिंग में मिस न हो -->
+                    <img src="OIP.webp" alt="Punjabi">
+                    <span>Punjabi</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Menu Trigger Button -->
+    <div class="menu-btn-container">
+        <button class="open-menu-btn" onclick="openMenuModal()">
+            <i class="fa-solid fa-utensils"></i> View Full Wedding Menu
+        </button>
+    </div>
+
+    <!-- Grand Wedding Menu Modal Window Box Container -->
+    <div id="fullMenuModal" class="menu-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMenuModal()">&times;</span>
+            <div class="menu-header-main">
+                <h2>🌿 Lacchu Maharaj Caterers</h2>
+                <p>Grand Pure Veg Wedding Menu</p>
+                <small style="color:var(--accent); font-weight:600; text-transform:uppercase; letter-spacing:1px;">"Pure Vegetarian Taste • Traditional Hospitality • Memorable Celebrations"</small>
+            </div>
+            
+            <div class="menu-grid-system">
+                <!-- Welcome Drinks Category Box -->
+                <div class="menu-category-box">
+                    <h3>🥤 Welcome Drinks</h3>
+                    <ul>
+                        <li>Jaljeera</li><li>Fresh Lime Soda</li><li>Lemon Mint Cooler</li><li>Rose Sharbat</li>
+                        <li>Kesar Badam Milk</li><li>Mango Shake</li><li>Strawberry Shake</li><li>Cold Coffee</li>
+                        <li>Sweet Lassi</li><li>Mango Lassi</li><li>Chaas</li><li>Fruit Punch</li>
+                        <li>Virgin Mojito</li><li>Blue Lagoon</li><li>Watermelon Cooler</li>
+                    </ul>
+                </div>
+
+                <!-- Starters Category Box -->
+                <div class="menu-category-box">
+                    <h3>🥗 Starter Counter</h3>
+                    <div class="sub-cat-title">Paneer Starters</div>
+                    <ul>
+                        <li>Paneer Tikka</li><li>Achari Paneer Tikka</li><li>Malai Paneer Tikka</li>
+                        <li>Hariyali Paneer Tikka</li><li>Tandoori Paneer</li>
+                    </ul>
+                    <div class="sub-cat-title">Veg Starters</div>
+                    <ul>
+                        <li>Hara Bhara Kebab</li><li>Dahi Kebab</li><li>Veg Seekh Kebab</li><li>Crispy Corn</li>
+                        <li>Cheese Balls</li><li>Veg Cutlet</li><li>Spring Roll</li><li>Potato Cheese Shots</li>
+                    </ul>
+                    <div class="sub-cat-title">Chinese Starters</div>
+                    <ul>
+                        <li>Veg Manchurian Dry</li><li>Chilli Paneer</li><li>Chilli Potato</li><li>Honey Chilli Potato</li>
+                    </ul>
+                </div>
+
+                <!-- Chaat Category Box -->
+                <div class="menu-category-box">
+                    <h3>🥟 Chaat Counter</h3>
+                    <ul>
+                        <li>Pani Puri</li><li>Dahi Puri</li><li>Sev Puri</li><li>Papdi Chaat</li>
+                        <li>Aloo Tikki Chaat</li><li>Raj Kachori</li><li>Dahi Bhalla</li><li>Palak Patta Chaat</li>
+                        <li>Samosa Chaat</li><li>Kachori Chaat</li><li>Bhel Puri</li>
+                    </ul>
+                </div>
+
+                <!-- Live Food Station Counters -->
+                <div class="menu-category-box">
+                    <h3>🍝 Live Station Counters</h3>
+                    <div class="sub-cat-title">Live Pasta Counter</div>
+                    <ul>
+                        <li>White / Red / Pink Sauce Pasta</li><li>Alfredo & Arrabbiata Pasta</li><li>Cheese Corn Pasta</li><li>Mac & Cheese</li>
+                    </ul>
+                    <div class="sub-cat-title">South Indian Counter</div>
+                    <ul>
+                        <li>Plain / Masala / Mysore Masala Dosa</li><li>Cheese & Paneer Dosa</li><li>Rava & Onion Dosa</li><li>Uttapam / Idli / Medu Vada</li>
+                    </ul>
+                    <div class="sub-cat-title">Main Live Food Counter</div>
+                    <ul>
+                        <li>Pav Bhaji</li><li>Tawa Pulao</li><li>Chole Bhature</li><li>Amritsari Kulcha</li>
+                        <li>Mumbai Sandwich</li><li>Pizza Counter</li>
+                    </ul>
+                </div>
+
+                <!-- Main Course Framework Box -->
+                <div class="menu-category-box">
+                    <h3>🍛 Main Course Specials</h3>
+                    <div class="sub-cat-title">Paneer Specials</div>
+                    <ul>
+                        <li>Shahi Paneer</li><li>Kadai Paneer</li><li>Paneer Butter Masala</li><li>Matar Paneer</li>
+                        <li>Paneer Lababdar</li><li>Paneer Tikka Masala</li><li>Paneer Do Pyaza</li><li>Palak Paneer</li>
+                        <li>Paneer Pasanda</li><li>Paneer Angara</li>
+                    </ul>
+                    <div class="sub-cat-title">Vegetable Specials</div>
+                    <ul>
+                        <li>Mix Veg</li><li>Dum Aloo</li><li>Malai Kofta</li><li>Veg Kolhapuri</li><li>Navratan Korma</li>
+                        <li>Veg Jalfrezi</li><li>Aloo Gobhi</li><li>Corn Palak</li><li>Kashmiri Dum Aloo</li><li>Bharwa Shimla Mirch</li>
+                    </ul>
+                    <div class="sub-cat-title">Dal Varieties</div>
+                    <ul>
+                        <li>Dal Makhani</li><li>Dal Tadka</li><li>Dal Fry</li><li>Panchmel Dal</li><li>Gujarati Dal</li>
+                    </ul>
+                </div>
+
+                <!-- Rice & Breads & Salads -->
+                <div class="menu-category-box">
+                    <h3>🍞 Accompaniments & Breads</h3>
+                    <div class="sub-cat-title">Rice Specials</div>
+                    <ul>
+                        <li>Steam & Jeera Rice</li><li>Veg / Peas / Kashmiri Pulao</li><li>Hyderabadi Veg Biryani</li><li>Dum Biryani</li>
+                    </ul>
+                    <div class="sub-cat-title">Indian Bread Counter</div>
+                    <ul>
+                        <li>Tandoori Roti (Plain/Butter)</li><li>Naan (Plain/Butter/Garlic)</li><li>Laccha Paratha / Missi Roti</li><li>Pudina Paratha / Kulcha / Stuffed Kulcha</li>
+                    </ul>
+                    <div class="sub-cat-title">Salad & Raita Counter</div>
+                    <ul>
+                        <li>Green / Russian / Fruit / Sprouts / Corn Salad</li>
+                        <li>Boondi / Mix Veg / Pineapple / Cucumber Raita</li>
+                        <li>Papad / Pickle / Green & Tamarind Chutney</li>
+                    </ul>
+                </div>
+
+                <!-- Dessert, Sweets & Extra Counters -->
+                <div class="menu-category-box">
+                    <h3>🍮 Dessert & Sweet Counter</h3>
+                    <div class="sub-cat-title">Traditional Indian Sweets</div>
+                    <ul>
+                        <li>Gulab Jamun / Rasmalai / Rasgulla</li><li>Jalebi / Rabri / Malpua</li><li>Gajar Halwa / Moong Dal Halwa</li>
+                        <li>Kaju Katli / Motichoor Laddu / Milk Cake / Peda</li>
+                    </ul>
+                    <div class="sub-cat-title">Ice Cream Counter</div>
+                    <ul>
+                        <li>Vanilla / Chocolate / Strawberry / Butterscotch</li><li>Kesar Pista / Rajbhog / Kulfi</li>
+                    </ul>
+                    <div class="sub-cat-title">Dessert Specials</div>
+                    <ul>
+                        <li>Brownie / Pastries / Chocolate Mousse</li><li>Fruit Custard / Cheesecake / Ice Cream with Brownie</li>
+                    </ul>
+                </div>
+
+                <!-- Premium Addons and Hot Beverages -->
+                <div class="menu-category-box">
+                    <h3>🌟 Premium Setup Services</h3>
+                    <div class="sub-cat-title">Special Counters</div>
+                    <ul>
+                        <li>Live Jalebi Rabri Counter</li><li>Kulfi Faluda Counter</li><li>Paan Counter</li>
+                        <li>Chocolate Fountain / Mocktail Bar</li><li>Dry Fruit Counter / Live Tandoor Counter</li>
+                    </ul>
+                    <div class="sub-cat-title">Tea, Coffee & Water Service</div>
+                    <ul>
+                        <li>Masala Tea / Green Tea / Filter Coffee / Cold Coffee</li>
+                        <li>Chilled Mineral Water & Regular Drinking Water</li>
+                        <li>Water Dispenser Service & Ice Cubes Available</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finest Catering Section -->
+    <section id="catering">
+        <div class="catering-header">
+            <h2>The Finest Catering Service in Central India</h2>
+            <p>Unmatched Taste & Elegance</p>
+        </div>
+
+        <div class="catering-layout">
+            <div class="catering-media">
+                <div class="featured-img-box"><img src="daddy 4.jpeg" alt="Catering Service Layout"></div>
+                <div class="video-grid">
+                    <iframe src="https://www.instagram.com/reel/DDzRXpVSP_V/embed" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+                    <iframe src="https://www.instagram.com/reel/DZzEqJizZOh/embed" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+                </div>
+            </div>
+            <div class="catering-features">
+                <div class="feature-text-box">
+                    <h4><i class="fa-solid fa-crown"></i> Premium Service Blueprint</h4>
+                    <p>From the first consultation to the final serving, our experienced team ensures flawless execution, impeccable hospitality, and a stress-free catering experience.</p>
+                </div>
+                <div class="feature-text-box">
+                    <h4><i class="fa-solid fa-circle-check"></i> Seamless Flow</h4>
+                    <p>From planning to serving, we ensure every event runs smoothly and stress-free with professional coordination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Image Gallery Grid Layout Section -->
+    <section id="gallery">
+        <div class="section-title">Our Event Gallery</div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="daddy 1 .jpeg" alt="Setup 1"></div>
+            <div class="gallery-item"><img src="daddy 2.jpeg" alt="Setup 2"></div>
+            <div class="gallery-item"><img src="daddy 3.jpeg" alt="Setup 3"></div>
+            <div class="gallery-item"><img src="daddy 4.jpeg" alt="Setup 4"></div>
+            <div class="gallery-item"><img src="daddy 5.jpeg" alt="Setup 5"></div>
+            <div class="gallery-item"><img src="daddy 6.jpeg" alt="Setup 6"></div>
+            <div class="gallery-item"><img src="daddy 7.jpeg" alt="Setup 7"></div>
+            <div class="gallery-item"><img src="daddy 8.jpeg" alt="Setup 8"></div>
+            <div class="gallery-item"><img src="daddy 9.jpeg" alt="Setup 9"></div>
+            <div class="gallery-item"><img src="daddy 10.jpeg" alt="Setup 10"></div>
+            <div class="gallery-item"><img src="daddy 11.jpeg" alt="Setup 11"></div>
+            <div class="gallery-item"><img src="daddy 12.jpeg" alt="Setup 12"></div>
+            <div class="gallery-item"><img src="daddy 13.jpeg" alt="Setup 13"></div>
+            <div class="gallery-item"><img src="daddy 14.jpeg" alt="Setup 14"></div>
+            <div class="gallery-item"><img src="daddy 15.jpeg" alt="Setup 15"></div>
+            <div class="gallery-item"><img src="daddy 16.jpeg" alt="Setup 16"></div>
+            <div class="gallery-item"><img src="daddy 17.jpeg" alt="Setup 17"></div>
+            <div class="gallery-item"><img src="daddy 18.jpeg" alt="Setup 18"></div>
+            <div class="gallery-item"><img src="daddy 19.jpeg" alt="Setup 19"></div>
+            <div class="gallery-item"><img src="daddy 20.jpeg" alt="Setup 20"></div>
+            <div class="gallery-item"><img src="daddy 21.jpeg" alt="Setup 21"></div>
+            <div class="gallery-item"><img src="daddy 22.jpeg" alt="Setup 22"></div>
+            <div class="gallery-item"><img src="daddy 23.jpeg" alt="Setup 23"></div>
+            <div class="gallery-item"><img src="daddy 24.jpeg" alt="Setup 24"></div>
+            <div class="gallery-item"><img src="daddy 25.jpeg" alt="Setup 25"></div>
+            <div class="gallery-item"><img src="daddy 26.jpeg" alt="Setup 26"></div>
+        </div>
+    </section>
+
+    <!-- Feedback Form Section -->
+    <section id="feedback">
+        <div class="section-title">Customer Feedback</div>
+        <form action="#">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="rating">Rating</label>
+                <select id="rating" class="rating-select">
+                    <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                    <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                    <option value="3">⭐⭐⭐ (3/5)</option>
+                    <option value="2">⭐⭐ (2/5)</option>
+                    <option value="1">⭐ (1/5)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Review</label>
+                <textarea id="message" rows="5" required placeholder="Share your experience..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section">
+        <div class="section-title">Connect With Us</div>
+        <p>Follow us on Instagram to see our latest events, setups, and food updates!</p>
+        <a href="https://www.instagram.com/" target="_blank" class="social-btn">
+            <i class="fa-brands fa-instagram"></i> Follow on Instagram
+        </a>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919926934000" class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+    </a>
+
+    <!-- JavaScript Functions for the Full Menu Modal Pop-up -->
+    <script>
+        function openMenuModal() {
+            document.getElementById("fullMenuModal").style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeMenuModal() {
+            document.getElementById("fullMenuModal").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById("fullMenuModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
+
+</body>
+</html>
